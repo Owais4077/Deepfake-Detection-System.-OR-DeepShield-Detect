@@ -1,0 +1,5 @@
+opencv-python-headless
+dlib==19.24.99
+pydub
+librosa
+Flask

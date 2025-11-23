@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>Deepfake Detection</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            margin: 40px;
+        }
+        .container {
+            max-width: 600px;
+            margin: auto;
+        }
+        .result {
+            margin-top: 20px;
+            padding: 20px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+        <h1>Deepfake Detection</h1>
+        <form method="post" enctype="multipart/form-data">
+          <input type="file" name="file">
+          <input type="submit" value="Upload & Analyze">
+        </form>
+        {% if result %}
+        <div class="result">
+            <h2>Analysis Result</h2>
+            <p><strong>Final Deepfake Score:</strong> {{ result.final_score }}</p>
+            <p>(A higher score means more likely to be a deepfake)</p>
+            <hr>
+            <p><strong>CNN Score:</strong> {{ result.cnn_score }}</p>
+            <p><strong>Lip Sync Score:</strong> {{ result.lip_sync_score }}</p>
+            <p><strong>Audio Score:</strong> {{ result.audio_score }}</p>
+        </div>
+        {% endif %}
+    </div>
+  </body>
+</html>
